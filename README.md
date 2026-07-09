@@ -9,24 +9,6 @@
 
 ---
 
-## 📑 Table of Contents
-
-- [Overview](#-overview)
-- [Problem](#-problem)
-- [Solution Pipeline](#-solution-pipeline)
-- [Results at a Glance](#-results-at-a-glance)
-- [Feature Set](#-final-feature-set-13-features)
-- [Data Leakage Handling](#️-data-leakage-handling)
-- [Model Performance](#-model-performance)
-- [Dataset](#-dataset)
-- [Project Structure](#-project-structure)
-- [Embedded Firmware](#-embedded-firmware)
-- [Current Status](#-current-status)
-- [Roadmap](#-roadmap)
-- [About Me](#-about-me)
-
----
-
 ## 🚗 Overview
 
 EV batteries degrade silently — heat, charging patterns, and usage stress quietly erode capacity long before a driver notices. **BatteryBrain** predicts battery SOH in real time by analyzing voltage, current, and temperature behavior, entirely on-device.
@@ -207,33 +189,6 @@ battery_soh_project/
 | `model_inference.h` | TFLite Micro wrapper for loading the model and running inference |
 | `soh_predictor.cpp` | Main firmware loop — reads data, extracts features, predicts SOH, prints results |
 | `soh_model.h` | Embedded C++ header containing the TFLite model + preprocessing constants |
-
----
-
-## ✅ Current Status
-
-- [x] Data collection and exploratory analysis
-- [x] Feature engineering and leakage removal
-- [x] ML model comparison and validation
-- [x] Neural network training for deployment
-- [x] TFLite conversion and quantization
-- [x] C++ model header generation
-- [x] ESP32 firmware structure and inference pipeline
-- [ ] Physical ESP32 deployment validation (currently **simulation-based input**)
-
-> **Current firmware mode:** simulation-based input, with the real-time SOH prediction pipeline fully structured and ready for sensor integration.
-
----
-
-## 🗺️ Roadmap
-
-- [ ] Physical ESP32 deployment validation
-- [ ] Real sensor integration (replace simulated input)
-- [ ] Remaining Useful Life (RUL) prediction
-- [ ] Anomaly detection
-- [ ] Root cause analysis
-- [ ] Real-time dashboard integration
-- [ ] Fleet-scale monitoring support
 
 ---
 

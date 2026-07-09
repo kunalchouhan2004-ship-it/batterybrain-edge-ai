@@ -1,0 +1,14 @@
+BEST MODEL: Random Forest
+========================================
+Test R²       : 0.998
+Train R²      : 0.998
+CV Mean R²    : 0.9979 ± 0.0003
+RMSE          : 0.998
+Model Size    : 4.59 MB
+
+Top 5 Features:
+  1. discharge_duration        0.7956
+  2. current_mean              0.0724
+  3. voltage_mean              0.061
+  4. current_std               0.0592
+  5. voltage_drop_rate         0.0067

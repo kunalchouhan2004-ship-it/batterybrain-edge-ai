@@ -1,0 +1,12 @@
+Top 10 Feature Importances - Random Forest
+========================================
+ 1. discharge_duration        0.7956
+ 2. current_mean              0.0724
+ 3. voltage_mean              0.061
+ 4. current_std               0.0592
+ 5. voltage_drop_rate         0.0067
+ 6. temp_rise                 0.0016
+ 7. temp_mean                 0.0008
+ 8. voltage_skew              0.0007
+ 9. voltage_std               0.0006
+10. temp_max                  0.0005

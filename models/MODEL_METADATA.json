@@ -1,0 +1,250 @@
+{
+  "project": "Battery State of Health (SOH) Prediction",
+  "phase": "Phase 3 - TFLite Conversion for ESP32 WROVER",
+  "generated_at": "2026-06-25 01:05:37",
+  "model_info": {
+    "type": "Neural Network -- Keras to TFLite",
+    "architecture": "Input(13) -> Dense(256)+BN+ReLU -> Dense(128)+BN+ReLU -> Dense(64)+BN+ReLU -> Dense(32)+BN+ReLU -> Dense(1,sigmoid)",
+    "regularization": "L2=0.0001 on all dense layers",
+    "dropout": "None",
+    "batch_size": 16,
+    "optimizer": "Adam lr=0.001",
+    "epochs_trained": 1000,
+    "output_activation": "sigmoid",
+    "quantization": "float16",
+    "tflite_file": "models/soh_model.tflite",
+    "keras_file": "models/nn_model.keras",
+    "cpp_header": "models/soh_model.h"
+  },
+  "performance": {
+    "random_forest_r2": 0.998,
+    "keras_nn_r2": 0.9957,
+    "tflite_float16_r2": 0.99565,
+    "tflite_int8_r2": 0.995561,
+    "rmse_test": 0.64991,
+    "mae_test": 0.451228,
+    "accuracy_loss_vs_rf": 0.00235,
+    "accuracy_loss_pct": 0.235,
+    "test_samples": 126
+  },
+  "model_size_kb": {
+    "random_forest": 4479.7,
+    "keras_nn": 634.8,
+    "tflite_float16": 96.3,
+    "tflite_int8": 62.5,
+    "final_tflite": 96.3,
+    "size_reduction_pct": 97.9
+  },
+  "inference_time": {
+    "laptop_ms_per_sample": 0.01,
+    "esp32_estimated_ms": 1.0,
+    "esp32_limit_ms": 500,
+    "esp32_passes_limit": true,
+    "estimation_method": "laptop_time x 50"
+  },
+  "input_tensor": {
+    "name": "serving_default_input_layer:0",
+    "shape": [
+      1,
+      13
+    ],
+    "dtype": "float32",
+    "description": "13 battery features -- StandardScaler normalized",
+    "num_features": 13,
+    "feature_order": [
+      "voltage_mean",
+      "voltage_max",
+      "voltage_min",
+      "voltage_range",
+      "voltage_std",
+      "current_mean",
+      "current_std",
+      "temp_mean",
+      "temp_max",
+      "voltage_drop_rate",
+      "discharge_duration",
+      "voltage_skew",
+      "temp_rise"
+    ]
+  },
+  "output_tensor": {
+    "name": "StatefulPartitionedCall_1:0",
+    "shape": [
+      1,
+      1
+    ],
+    "dtype": "float32",
+    "range": "[0.0, 1.0] normalized",
+    "denormalize": "soh = output * (98.9813 - 57.6909) + 57.6909",
+    "soh_min": 57.690918,
+    "soh_max": 98.981331
+  },
+  "preprocessing": {
+    "scaler_type": "StandardScaler (sklearn)",
+    "scaler_file": "models/scaler.pkl",
+    "formula": "x_scaled = (x - mean) / std",
+    "feature_means": {
+      "voltage_mean": 3.49928245,
+      "voltage_max": 4.1921137,
+      "voltage_min": 2.38094462,
+      "voltage_range": 1.81116908,
+      "voltage_std": 0.2476687,
+      "current_mean": 1.83560369,
+      "current_std": 0.51964415,
+      "temp_mean": 32.30919634,
+      "temp_max": 39.56453673,
+      "voltage_drop_rate": 0.00028343,
+      "discharge_duration": 3114.39301738,
+      "voltage_skew": -0.79524295,
+      "temp_rise": 12.41413528
+    },
+    "feature_stds": {
+      "voltage_mean": 0.04685201,
+      "voltage_max": 0.00873253,
+      "voltage_min": 0.22543939,
+      "voltage_range": 0.22790753,
+      "voltage_std": 0.01689446,
+      "current_mean": 0.10118303,
+      "current_std": 0.17146374,
+      "temp_mean": 0.9776792,
+      "temp_max": 1.46031404,
+      "voltage_drop_rate": 0.00010403,
+      "discharge_duration": 236.09870447,
+      "voltage_skew": 0.42192768,
+      "temp_rise": 2.05670985
+    }
+  },
+  "target_normalization": {
+    "applied": true,
+    "formula": "y_norm = (y - y_min) / (y_max - y_min)",
+    "y_min": 57.690918,
+    "y_max": 98.981331,
+    "denorm_formula": "soh = y_norm * (y_max - y_min) + y_min",
+    "params_file": "models/target_norm_params.json"
+  },
+  "features": {
+    "voltage_mean": {
+      "index": 0,
+      "mean": 3.49928245,
+      "std": 0.04685201
+    },
+    "voltage_max": {
+      "index": 1,
+      "mean": 4.1921137,
+      "std": 0.00873253
+    },
+    "voltage_min": {
+      "index": 2,
+      "mean": 2.38094462,
+      "std": 0.22543939
+    },
+    "voltage_range": {
+      "index": 3,
+      "mean": 1.81116908,
+      "std": 0.22790753
+    },
+    "voltage_std": {
+      "index": 4,
+      "mean": 0.2476687,
+      "std": 0.01689446
+    },
+    "current_mean": {
+      "index": 5,
+      "mean": 1.83560369,
+      "std": 0.10118303
+    },
+    "current_std": {
+      "index": 6,
+      "mean": 0.51964415,
+      "std": 0.17146374
+    },
+    "temp_mean": {
+      "index": 7,
+      "mean": 32.30919634,
+      "std": 0.9776792
+    },
+    "temp_max": {
+      "index": 8,
+      "mean": 39.56453673,
+      "std": 1.46031404
+    },
+    "voltage_drop_rate": {
+      "index": 9,
+      "mean": 0.00028343,
+      "std": 0.00010403
+    },
+    "discharge_duration": {
+      "index": 10,
+      "mean": 3114.39301738,
+      "std": 236.09870447
+    },
+    "voltage_skew": {
+      "index": 11,
+      "mean": -0.79524295,
+      "std": 0.42192768
+    },
+    "temp_rise": {
+      "index": 12,
+      "mean": 12.41413528,
+      "std": 2.05670985
+    }
+  },
+  "leakage_columns_removed": [
+    "capacity_ah",
+    "current_integral"
+  ],
+  "top_features_from_random_forest": [
+    {
+      "rank": 1,
+      "name": "discharge_duration",
+      "importance": 0.796
+    },
+    {
+      "rank": 2,
+      "name": "current_mean",
+      "importance": 0.072
+    },
+    {
+      "rank": 3,
+      "name": "voltage_mean",
+      "importance": 0.061
+    },
+    {
+      "rank": 4,
+      "name": "current_std",
+      "importance": 0.059
+    },
+    {
+      "rank": 5,
+      "name": "voltage_drop_rate",
+      "importance": 0.007
+    }
+  ],
+  "esp32_deployment": {
+    "target_board": "ESP32 WROVER",
+    "framework": "PlatformIO",
+    "deployment_phase": "Phase 7-8",
+    "tflite_header": "models/soh_model.h",
+    "array_name": "soh_model_tflite",
+    "array_len_name": "soh_model_tflite_len",
+    "flash_required_kb": 96.3,
+    "ram_estimate_kb": 50.0,
+    "esp32_flash_kb": 4096,
+    "esp32_ram_kb": 520,
+    "fits_in_flash": true,
+    "fits_in_ram": true,
+    "notes": "Include soh_model.h in PlatformIO project. Use FEATURE_MEAN[], FEATURE_STD[], SOH_MIN, SOH_MAX constants for preprocessing and denormalization."
+  },
+  "phase3_checklist": {
+    "neural_network_trained": true,
+    "nn_r2_above_0995": true,
+    "tflite_created": true,
+    "tflite_under_500kb": true,
+    "tflite_loads_without_error": true,
+    "accuracy_loss_under_2pct": true,
+    "scaler_saved": true,
+    "cpp_header_generated": true,
+    "input_output_shapes_documented": true,
+    "metadata_json_saved": true
+  }
+}

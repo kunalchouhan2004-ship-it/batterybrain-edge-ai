@@ -192,6 +192,17 @@ battery_soh_project/
 
 ---
 
+## Future Scope
+- Physical ESP32 deployment validation
+- Real sensor integration
+- Remaining Useful Life (RUL) prediction
+- Anomaly detection
+- Root cause analysis
+- Real-time dashboard integration
+- Fleet-scale monitoring support
+
+---
+
 ## 👤 About Me
 
 **Kunal Chouhan**

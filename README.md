@@ -240,8 +240,6 @@ battery_soh_project/
 ## 👤 About Me
 
 **Kunal Chouhan**
-Third-year B.Tech, Electronics and Communication Engineering
-Maulana Azad National Institute of Technology (MANIT), Bhopal
 
 ---
 
